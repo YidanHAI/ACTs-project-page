@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use ACTS, please cite our paper, accepted at ICLR 2027."
+title: "ACTS: Acquisition-Controlled Task Synthesis"
+url: "https://yidanhai.github.io/ACTs-project-page/"
+authors:
+  - {given-names: Yidan, family-names: Huang}
+  - {given-names: Wentao, family-names: Tan}
+  - {given-names: Yicheng, family-names: Wang}
+  - {given-names: Zhixiang, family-names: Liang}
+  - {given-names: Yifei, family-names: Liu}
+  - {given-names: Qiong, family-names: Cao}
+preferred-citation:
+  type: article
+  title: "ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents"
+  authors:
+    - {given-names: Yidan, family-names: Huang}
+    - {given-names: Wentao, family-names: Tan}
+    - {given-names: Yicheng, family-names: Wang}
+    - {given-names: Zhixiang, family-names: Liang}
+    - {given-names: Yifei, family-names: Liu}
+    - {given-names: Qiong, family-names: Cao}
+  journal: "arXiv preprint arXiv:2612.30580"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.30580"

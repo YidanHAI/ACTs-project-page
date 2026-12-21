@@ -1,129 +1,147 @@
-(function () {
-  "use strict";
+(() => {
+  'use strict';
 
-  function renderIcons() {
-    if (window.lucide) {
-      window.lucide.createIcons({
-        attrs: {
-          "stroke-width": 1.9
-        }
-      });
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('.nav');
+  const links = document.querySelectorAll('.nav-links a');
+  menu.hidden = false;
+  const menuOpen = () => menu.getAttribute('aria-expanded') === 'true';
+  const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(!menuOpen())));
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target) || event.target.closest('a')) closeMenu();
+  });
+  nav.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuOpen()) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin: '-23% 0px -76% 0px' });
+    links.forEach((link) => observer.observe(document.querySelector(link.hash)));
+  }
+
+  const roundPicker = document.querySelector('.round-picker');
+  function showRound(selected) {
+    for (const button of roundPicker.children) {
+      const active = button === selected;
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
     }
   }
+  for (const button of roundPicker.children) {
+    button.addEventListener('click', () => showRound(button));
+  }
+  showRound(roundPicker.querySelector('[aria-pressed="true"]'));
+  roundPicker.hidden = false;
 
-  renderIcons();
-  window.addEventListener("load", renderIcons);
-
-  var navToggle = document.querySelector(".nav-toggle");
-  var navLinks = document.querySelector(".nav-links");
-
-  function closeNavigation() {
-    if (!navToggle || !navLinks) {
-      return;
-    }
-    navLinks.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-    navToggle.setAttribute("aria-label", "Open navigation");
-    var icon = navToggle.querySelector("[data-lucide]");
-    if (icon) {
-      icon.setAttribute("data-lucide", "menu");
-      renderIcons();
-    }
+  const scores = document.getElementById('scores');
+  const chart = document.querySelector('.chart');
+  const modelPicker = document.querySelector('.model-picker');
+  const models = new Map();
+  for (const row of scores.tBodies[0].rows) {
+    const [model, method, , ...values] = Array.from(row.cells, (cell) => cell.textContent);
+    if (method !== 'ReAct' && method !== 'ACTS') continue;
+    if (!models.has(model)) models.set(model, {});
+    models.get(model)[method] = values;
   }
 
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", function () {
-      var isOpen = navLinks.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-      navToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-      var icon = navToggle.querySelector("[data-lucide]");
-      if (icon) {
-        icon.setAttribute("data-lucide", isOpen ? "x" : "menu");
-        renderIcons();
-      }
-    });
-
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeNavigation);
-    });
-
-    document.addEventListener("click", function (event) {
-      if (!navLinks.classList.contains("is-open")) {
-        return;
-      }
-      if (!navLinks.contains(event.target) && !navToggle.contains(event.target)) {
-        closeNavigation();
-      }
-    });
-  }
-
-  var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
-  var panels = Array.prototype.slice.call(document.querySelectorAll("[data-panel]"));
-
-  function activateTab(tab) {
-    var target = tab.getAttribute("data-tab");
-
-    tabs.forEach(function (candidate) {
-      var active = candidate === tab;
-      candidate.classList.toggle("is-active", active);
-      candidate.setAttribute("aria-selected", String(active));
-      candidate.setAttribute("tabindex", active ? "0" : "-1");
-    });
-
-    panels.forEach(function (panel) {
-      var active = panel.getAttribute("data-panel") === target;
-      panel.hidden = !active;
-      panel.classList.toggle("is-active", active);
-    });
-  }
-
-  tabs.forEach(function (tab, index) {
-    tab.setAttribute("tabindex", tab.classList.contains("is-active") ? "0" : "-1");
-
-    tab.addEventListener("click", function () {
-      activateTab(tab);
-    });
-
-    tab.addEventListener("keydown", function (event) {
-      var nextIndex = index;
-      if (event.key === "ArrowRight") {
-        nextIndex = (index + 1) % tabs.length;
-      } else if (event.key === "ArrowLeft") {
-        nextIndex = (index - 1 + tabs.length) % tabs.length;
-      } else if (event.key === "Home") {
-        nextIndex = 0;
-      } else if (event.key === "End") {
-        nextIndex = tabs.length - 1;
-      } else {
-        return;
-      }
-
-      event.preventDefault();
-      tabs[nextIndex].focus();
-      activateTab(tabs[nextIndex]);
-    });
+  const benchmarks = Array.from(scores.tHead.rows[0].cells).slice(3);
+  const charts = benchmarks.map((heading) => {
+    const group = document.createElement('div');
+    group.className = 'benchmark';
+    group.innerHTML = `<h3></h3><div class="bar-group">
+      <div class="bar"><span class="sr-only">ReAct: </span><span class="value"></span></div>
+      <div class="bar"><span class="sr-only">ACTS: </span><span class="value"></span></div>
+      </div><div class="gain"><strong></strong> <span>pp</span></div>`;
+    group.querySelector('h3').textContent = heading.textContent;
+    chart.append(group);
+    return group;
   });
 
-  var revealItems = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && revealItems.length) {
-    document.documentElement.classList.add("reveal-enabled");
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        rootMargin: "0px 0px -8% 0px",
-        threshold: 0.08
-      }
-    );
-
-    revealItems.forEach(function (item) {
-      observer.observe(item);
+  function showModel(selected) {
+    const model = models.get(selected.textContent);
+    for (const button of modelPicker.children) {
+      button.setAttribute('aria-pressed', String(button === selected));
+    }
+    charts.forEach((group, index) => {
+      const baseline = model.ReAct[index];
+      const trained = model.ACTS[index];
+      const delta = Number(trained) - Number(baseline);
+      group.querySelectorAll('.bar').forEach((bar, position) => {
+        const value = position === 0 ? baseline : trained;
+        bar.style.setProperty('--value', `${value}%`);
+        bar.querySelector('.value').textContent = value;
+      });
+      group.querySelector('.gain strong').textContent = `${delta > 0 ? '+' : ''}${delta.toFixed(2)}`;
     });
   }
+  for (const name of models.keys()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = name;
+    button.addEventListener('click', () => showModel(button));
+    modelPicker.append(button);
+  }
+  showModel(modelPicker.firstElementChild);
+  document.querySelector('.explorer').hidden = false;
+  document.getElementById('panel-benchmarks').open = false;
+
+  function openLinkedSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details')) target.open = true;
+    if (target?.matches('.round')) showRound(roundPicker.querySelector(`[aria-controls="${target.id}"]`));
+  }
+  openLinkedSection();
+  window.addEventListener('hashchange', openLinkedSection);
+
+  const dialog = document.querySelector('dialog');
+  if (typeof dialog.showModal === 'function') {
+    document.querySelectorAll('[data-figure]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const image = dialog.querySelector('img');
+        image.src = link.href;
+        image.alt = link.dataset.figure;
+        dialog.querySelector('h2').textContent = link.dataset.figure;
+        dialog.querySelector('a').href = link.href;
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  const copy = document.querySelector('.copy');
+  const label = copy.querySelector('span');
+  const citation = document.getElementById('bibtex');
+  let resetLabel;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    clearTimeout(resetLabel);
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+      label.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = 'Selected · copy manually';
+    }
+    resetLabel = setTimeout(() => { label.textContent = 'Copy BibTeX'; }, 3000);
+  });
 })();
