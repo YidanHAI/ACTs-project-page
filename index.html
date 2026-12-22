@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACTS — Controlling Evidence Acquisition Before Writing Questions for Search Agents · ICLR 2027</title>
   <meta name="description" content="ACTS designs the search for evidence before writing a question. Explore the method, a recorded search trace and the results of our ICLR 2027 paper.">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://yidanhai.github.io/ACTs-project-page/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents">
-  <meta property="og:description" content="Accepted at ICLR 2027 · Joy Future Academy · A search trajectory starts before the question is written.">
+  <meta property="og:description" content="Accepted at ICLR 2027 · Joy Future Academy · How to design the search before writing the question.">
   <meta property="og:url" content="https://yidanhai.github.io/ACTs-project-page/">
   <meta property="og:image" content="https://yidanhai.github.io/ACTs-project-page/assets/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ACTS · ICLR 2027 · Two paths across an illustrated evidence landscape">
+  <meta property="og:image:alt" content="ACTS · ICLR 2027 · Three search policies, two decisions: evidence for the writer and a frontier for the next search">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents">
   <meta name="citation_author" content="Yidan Huang">
@@ -25,7 +25,7 @@
   <meta name="citation_author" content="Qiong Cao">
   <meta name="citation_publication_date" content="2026/12/18">
   <meta name="citation_arxiv_id" content="2612.30580">
-  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.30580">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.30580v1">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
@@ -38,141 +38,280 @@
     <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
     <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M10 5C5 6 3 9 3 14v4h7v-7H6m15-6c-5 1-7 4-7 9v4h7v-7h-4"/></symbol>
+    <symbol id="review" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v12H9l-6 4V5a1 1 0 0 1 1-1Zm4 5h8m-8 4h5"/></symbol>
+    <symbol id="archive" viewBox="0 0 24 24"><path d="m5 3 14 18M19 4 5 20M8 2l3.4 4.3M13 17l3.8 4.7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l12-7Z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="tree" viewBox="0 0 24 24"><path d="M4 12h6m2-1V5h7m-7 8v6h7m-7-7h7"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="5" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="20" cy="19" r="1.5"/></symbol>
+    <symbol id="breadth" viewBox="0 0 24 24"><path d="M12 5v5M4 16v-6h16v6m-8-6v6"/><circle cx="12" cy="4" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="20" cy="18" r="2"/></symbol>
+    <symbol id="depth" viewBox="0 0 24 24"><path d="M5 6v6h7v6h6"/><circle cx="5" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="18" r="2"/></symbol>
+    <symbol id="walk" viewBox="0 0 24 24"><path d="M4 17 9 6l6 11 5-11"/><circle cx="4" cy="17" r="2"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="17" r="2"/><circle cx="20" cy="6" r="2"/></symbol>
+    <symbol id="laurel" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M28 29C16.4 27.3 9.6 17 13.5 7c-4.4 9.8 1.7 20.8 14.5 23ZM13 9q-.6-4.9 5.8-7.7Q18 6.8 13 9ZM11 13.7Q6.3 10.3 8 4.4q4.7 3.8 3 9.3Zm1.4 2.1q-.6-6.1 5.9-7.5-.7 5.3-5.9 7.5Zm-.9 4.4Q5.3 18.7 4 12.1q5.9 2.1 7.5 8.1Zm3.9 1.5q-2.7-4.7 2-9 2 5-2 9Zm1.2 4Q9.7 26 6.7 20.3q6.1.4 9.9 5.4Zm4.6 1Q16 23 19.7 17.2q4.2 4.3 1.5 9.5Zm2.3 2.8q-5.9 3-11.9-1.7 4.6-2.1 11.9 1.7Z"/></symbol>
   </svg>
 
   <header class="masthead">
     <nav class="shell nav" aria-label="Main">
-      <a class="brand" href="#top" aria-label="ACTS home"><img src="assets/mark.svg" width="29" height="29" alt="">ACTS</a>
-      <button class="menu" type="button" hidden aria-controls="nav-links" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
+      <a class="brand" href="#top" aria-label="ACTS home"><img src="assets/acts-logo.svg" width="108" height="27" alt="ACTS"></a>
       <div class="nav-links" id="nav-links">
-        <a href="#abstract">Overview</a>
+        <a href="#top" aria-current="location">Overview</a>
+        <a href="#trace">Example</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
         <a href="#resources">Resources</a>
       </div>
-      <a class="cite-link" href="#citation"><span aria-hidden="true">“</span> Cite paper</a>
+      <a class="cite-link" href="#citation"><svg aria-hidden="true"><use href="#quote"/></svg> Cite<span> ACTS</span></a>
     </nav>
   </header>
 
   <main id="main-content">
-    <section class="shell hero" aria-labelledby="paper-title">
-      <div class="hero-copy">
-        <div class="record micro">
-          <span class="venue">Accepted at ICLR 2027</span><span class="divider" aria-hidden="true"></span>
-          <a href="https://arxiv.org/abs/2612.30580">arXiv:2612.30580 <svg aria-hidden="true"><use href="#out"/></svg></a>
-        </div>
-        <h1 id="paper-title"><span class="acronym">ACTS<span class="sr-only">: </span></span><span class="paper-title">Controlling Evidence Acquisition <em>Before</em> Writing Questions for Search Agents</span></h1>
-        <div class="byline">
-          <p><span>Yidan Huang</span><span>Wentao Tan</span><span>Yicheng Wang</span></p>
-          <p><span>Zhixiang Liang</span><span>Yifei Liu</span><span>Qiong Cao</span></p>
-          <p class="affiliation">Joy Future Academy</p>
-        </div>
-        <div class="actions">
-          <a class="button primary" href="https://arxiv.org/abs/2612.30580">Read paper <svg aria-hidden="true"><use href="#out"/></svg></a>
-          <a class="button" href="https://arxiv.org/pdf/2612.30580"><svg aria-hidden="true"><use href="#paper-icon"/></svg> PDF</a>
-          <a class="button plain" href="#resources"><svg aria-hidden="true"><use href="#code-icon"/></svg> Code &amp; data</a>
-        </div>
+    <section class="paper shell" aria-labelledby="paper-title">
+      <div class="venue"><svg aria-hidden="true"><use href="#laurel"/></svg>Accepted at ICLR 2027<svg aria-hidden="true"><use href="#laurel"/></svg></div>
+      <h1 id="paper-title"><span><b>ACTS:</b> Controlling Evidence Acquisition</span> <span>Before Writing Questions for Search Agents</span></h1>
+      <div class="byline" aria-label="Authors">
+        <span>Yidan Huang</span><span>Wentao Tan</span><span>Yicheng Wang</span><span>Zhixiang Liang</span><span>Yifei Liu</span><span>Qiong Cao</span>
       </div>
-      <figure class="plate">
-        <div class="landscape">
-          <img src="assets/terrain.svg" width="640" height="462" fetchpriority="high" alt="An illustrative search landscape: the path that supplies retained evidence and the next search frontier diverge.">
-          <span class="map-text evidence">Retained evidence</span>
-          <span class="map-text frontier">Next frontier</span>
-          <span class="map-text root">Start</span>
-        </div>
-        <figcaption><span class="micro">Fig. 01</span><span>What to keep <em>vs.</em> where to search next</span><a href="#trace" aria-label="Explore a recorded search trace"><svg aria-hidden="true"><use href="#down"/></svg></a></figcaption>
-      </figure>
+      <p class="affiliation">Joy Future Academy</p>
+      <div class="actions">
+        <a class="primary" href="https://arxiv.org/pdf/2612.30580v1"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper <span>PDF</span></a>
+        <a href="https://arxiv.org/abs/2612.30580"><svg aria-hidden="true"><use href="#archive"/></svg>arXiv</a>
+        <a href="#code"><svg aria-hidden="true"><use href="#code-icon"/></svg>Code</a>
+        <a href="https://openreview.net/forum?id=4tJjN1SYkM"><svg aria-hidden="true"><use href="#review"/></svg>OpenReview</a>
+      </div>
+      <p class="takeaway">Before writing a question, ACTS chooses <strong>which evidence to keep</strong> and <strong>where to search next</strong>. With supervised fine-tuning alone, <span>Qwen3.8-27B</span> goes from 49.05% to <a href="#results">67.61% on BrowseComp</a>.</p>
     </section>
 
-    <dl class="shell metrics" aria-label="Paper highlights, v1">
-      <div><dt>Training trajectories</dt><dd>11,651</dd></div>
-      <div><dt>Structured tool calls</dt><dd>564,364</dd></div>
-      <div><dt>BrowseComp · Qwen3.8-27B</dt><dd>67.61<span>%</span></dd></div>
-      <div><dt>HLE-Text · Qwen3.8-27B</dt><dd>52.13<span>%</span></dd></div>
-    </dl>
-
-    <section class="shell introduction split" id="abstract" aria-labelledby="overview-title">
-      <div>
-        <p class="kicker micro">01 / Overview</p>
-        <h2 id="overview-title">Many clues can still mean <em>one lookup.</em></h2>
+    <section class="shell example" id="trace" aria-labelledby="trace-heading">
+      <div class="stage">
+        <div class="stage-bar">
+          <h2 id="trace-heading"><svg aria-hidden="true"><use href="#tree"/></svg>Three search paths, two decisions</h2>
+          <div class="playback" hidden>
+            <div class="round-picker" role="group" aria-label="Construction round">
+              <button type="button" aria-pressed="false" aria-controls="round-1">Round 1</button>
+              <button type="button" aria-pressed="true" aria-controls="round-2">Round 2</button>
+              <button type="button" aria-pressed="false" aria-controls="round-3">Round 3</button>
+            </div>
+            <button class="play" type="button" aria-label="Play all three rounds" title="Play all three rounds"><svg aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+        </div>
+        <div class="rounds" aria-live="polite" aria-atomic="true">
+          <article class="round" id="round-1" aria-label="Round 1">
+            <div class="graph">
+              <svg class="routes" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+                <path class="breadth" d="M119 150 C179 150 151 50 221 50 H683M683 50 C734 50 722 78 786 78M683 50 C735 50 716 222 786 222"/>
+                <path class="depth" d="M119 150 H683"/>
+                <path class="walk" d="M119 150 C179 150 151 250 221 250 H683"/>
+              </svg>
+              <div class="origin">
+                <img src="assets/search.svg" alt="" width="168" height="141">
+                <div><span class="map-label">Active entity</span><h3>Uprising of Ivaylo</h3></div>
+              </div>
+              <ul class="lanes" aria-label="Queries by policy">
+                <li class="lane breadth">
+                  <span class="policy"><svg aria-hidden="true"><use href="#breadth"/></svg><span>Breadth-first</span><abbr title="Breadth-first">BFS</abbr></span>
+                  <span class="queries"><span class="query">Constantine Tikh of Bulgaria</span><span class="query">Bulgarians</span><span class="query">Macedonians (ethnic group)</span></span>
+                </li>
+                <li class="lane depth">
+                  <span class="policy"><svg aria-hidden="true"><use href="#depth"/></svg><span>Depth-first</span><abbr title="Depth-first">DFS</abbr></span>
+                  <span class="queries"><span class="query">Constantine Tikh of Bulgaria</span><span class="query">Bulgarians</span><span class="query">Macedonians (ethnic group)</span></span>
+                </li>
+                <li class="lane walk">
+                  <span class="policy"><svg aria-hidden="true"><use href="#walk"/></svg><span>Random walk</span><abbr title="Self-avoiding random walk">SA-RW</abbr></span>
+                  <span class="queries"><span class="query">Bulgarians</span><span class="query">Y-DNA</span></span>
+                </li>
+              </ul>
+              <div class="destination next">
+                <img src="assets/frontier.svg" alt="" width="84" height="84">
+                <div><span class="map-label">Next search · BFS</span><strong>Romanians</strong></div>
+              </div>
+              <div class="destination retain">
+                <img src="assets/evidence.svg" alt="" width="84" height="84">
+                <div><span class="map-label">For the writer</span><strong>BFS evidence</strong></div>
+              </div>
+            </div>
+            <div class="readout">
+              <span>Round 1</span>
+              <p>ACTS keeps the breadth-first evidence and follows the same branch to Romanians.</p>
+              <a href="https://arxiv.org/pdf/2612.30580v1#page=21">Appendix D.2 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </article>
+          <article class="round" id="round-2" aria-label="Round 2">
+            <div class="graph">
+              <svg class="routes" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+                <path class="breadth" d="M119 150 C179 150 151 50 221 50 H683M683 50 C734 50 722 78 786 78"/>
+                <path class="depth" d="M119 150 H683"/>
+                <path class="walk" d="M119 150 C179 150 151 250 221 250 H683M683 250 C734 250 722 222 786 222"/>
+              </svg>
+              <div class="origin">
+                <img src="assets/search.svg" alt="" width="168" height="141">
+                <div><span class="map-label">Active entity</span><h3>Romanians</h3></div>
+              </div>
+              <ul class="lanes" aria-label="Queries by policy">
+                <li class="lane breadth">
+                  <span class="policy"><svg aria-hidden="true"><use href="#breadth"/></svg><span>Breadth-first</span><abbr title="Breadth-first">BFS</abbr></span>
+                  <span class="queries"><span class="query">Romanians</span><span class="query">Balkans</span><span class="query">Transylvania</span></span>
+                </li>
+                <li class="lane depth">
+                  <span class="policy"><svg aria-hidden="true"><use href="#depth"/></svg><span>Depth-first</span><abbr title="Depth-first">DFS</abbr></span>
+                  <span class="queries"><span class="query">Romanians</span><span class="query">Balkans</span><span class="query">Transylvania</span></span>
+                </li>
+                <li class="lane walk">
+                  <span class="policy"><svg aria-hidden="true"><use href="#walk"/></svg><span>Random walk</span><abbr title="Self-avoiding random walk">SA-RW</abbr></span>
+                  <span class="queries"><span class="query">Romanians</span><span class="query">Transylvania</span><span class="query">Kingdom of Romania</span></span>
+                </li>
+              </ul>
+              <div class="destination next">
+                <img src="assets/frontier.svg" alt="" width="84" height="84">
+                <div><span class="map-label">Next search · BFS</span><strong>Romanian Revolution</strong></div>
+              </div>
+              <div class="destination retain">
+                <img src="assets/evidence.svg" alt="" width="84" height="84">
+                <div><span class="map-label">For the writer</span><strong>SA-RW evidence</strong></div>
+              </div>
+            </div>
+            <div class="readout">
+              <span>Round 2</span>
+              <p>ACTS keeps the random walk’s evidence but follows the breadth-first branch to the Romanian Revolution.</p>
+              <a href="https://arxiv.org/pdf/2612.30580v1#page=21">Appendix D.2 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </article>
+          <article class="round" id="round-3" aria-label="Round 3">
+            <div class="graph">
+              <svg class="routes" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+                <path class="breadth" d="M119 150 C179 150 151 50 221 50 H683"/>
+                <path class="depth" d="M119 150 H683M683 150 C738 150 717 78 786 78M683 150 C738 150 717 222 786 222"/>
+                <path class="walk" d="M119 150 C179 150 151 250 221 250 H683"/>
+              </svg>
+              <div class="origin">
+                <img src="assets/search.svg" alt="" width="168" height="141">
+                <div><span class="map-label">Active entity</span><h3>Romanian Revolution</h3></div>
+              </div>
+              <ul class="lanes" aria-label="Queries by policy">
+                <li class="lane breadth">
+                  <span class="policy"><svg aria-hidden="true"><use href="#breadth"/></svg><span>Breadth-first</span><abbr title="Breadth-first">BFS</abbr></span>
+                  <span class="queries"><span class="query">Romanian Revolution</span><span class="query">Socialist Republic of Romania</span><span class="query">Nicolae Ceaușescu</span></span>
+                </li>
+                <li class="lane depth">
+                  <span class="policy"><svg aria-hidden="true"><use href="#depth"/></svg><span>Depth-first</span><abbr title="Depth-first">DFS</abbr></span>
+                  <span class="queries"><span class="end">Last query</span><span class="query">Communist state</span></span>
+                </li>
+                <li class="lane walk">
+                  <span class="policy"><svg aria-hidden="true"><use href="#walk"/></svg><span>Random walk</span><abbr title="Self-avoiding random walk">SA-RW</abbr></span>
+                  <span class="queries"><span class="end">Last query</span><span class="query">Communist</span></span>
+                </li>
+              </ul>
+              <div class="destination next">
+                <img src="assets/frontier.svg" alt="" width="84" height="84">
+                <div><span class="map-label">At horizon · DFS</span><strong>Juche</strong></div>
+              </div>
+              <div class="destination retain">
+                <img src="assets/evidence.svg" alt="" width="84" height="84">
+                <div><span class="map-label">For the writer</span><strong>DFS evidence</strong></div>
+              </div>
+            </div>
+            <div class="readout">
+              <span>Round 3</span>
+              <p>ACTS keeps the depth-first evidence. It selects Juche but stops at the three-round limit.</p>
+              <a href="https://arxiv.org/pdf/2612.30580v1#page=21">Appendix D.2 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="prose">
-        <p>If one page contains every clue, even a complicated question can teach a search agent very little about finding evidence.</p>
-        <p><strong>Acquisition-Controlled Task Synthesis (ACTS)</strong> starts by searching. It records the facts it finds and the routes that lead to them. Only then does a writer turn selected evidence into a question. A separate teacher gets the question and tools, but no map of the evidence. Its search becomes the training example.</p>
-        <a class="text-link" href="assets/motivation.png" data-figure="The search-demand gap">View the motivation figure <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="case-notes">
+        <details id="selection">
+          <summary>Why did the random walk win round 2? <span>All seven policy subsets</span></summary>
+          <div class="selection-body">
+            <div>
+              <h3>Choosing evidence for the writer</h3>
+              <p>ACTS ranks each subset by the lower of two scores: semantic structure and evidence acquisition. The self-avoiding random walk (SA-RW) scores 1.000 and 0.942. Its lower score, <strong>0.942</strong>, beats every other subset.</p>
+              <p>For ties, ACTS compares the mean, nonredundancy, then smaller subset size and a fixed order. The next search is chosen independently.</p>
+              <a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=21">See the recorded decision <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div class="scroll" tabindex="0" role="region" aria-label="Recorded round two candidate scores">
+              <table id="subsets">
+                <caption>Round 2 · Multi-policy fusion</caption>
+                <thead><tr><th scope="col">Subset</th><th scope="col">Semantic</th><th scope="col">Evidence</th><th scope="col">Nonredundancy</th><th scope="col">Min.</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">BFS</th><td>0.736</td><td>0.846</td><td>1.000</td><td>0.736</td></tr>
+                  <tr><th scope="row">DFS</th><td>0.736</td><td>0.846</td><td>1.000</td><td>0.736</td></tr>
+                  <tr><th scope="row">BFS + DFS</th><td>0.569</td><td>0.596</td><td>0.500</td><td>0.569</td></tr>
+                  <tr class="chosen"><th scope="row">SA-RW</th><td>1.000</td><td>0.942</td><td>1.000</td><td>0.942</td></tr>
+                  <tr><th scope="row">BFS + SA-RW</th><td>0.883</td><td>0.817</td><td>0.642</td><td>0.817</td></tr>
+                  <tr><th scope="row">DFS + SA-RW</th><td>0.883</td><td>0.817</td><td>0.642</td><td>0.817</td></tr>
+                  <tr><th scope="row">BFS + DFS + SA-RW</th><td>0.827</td><td>0.720</td><td>0.461</td><td>0.720</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details id="question">
+          <summary>What question did this search produce? <span>From the writer to 85 browser calls</span></summary>
+          <div class="case-body">
+            <div>
+              <h3>Which group shares a genetic cluster with Romanians, Macedonians and Gagauzes?</h3>
+              <p>This is the question in plain language. The actual question replaces the group names with clues. For instance, the writer points to the end of a monarchy through King Michael I’s abdication.</p>
+              <a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=22">Read the full question <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div>
+              <h3>Without tools: Romanians. With tools: Bulgarians.</h3>
+              <p>The no-tool solver misses the answer. An independent teacher sees the question and tools, not the construction graph, and finds the relation in a source passage. The answer judge accepts <strong>Bulgarians</strong>.</p>
+              <p class="tool-counts">40 searches <span>+</span> 25 opens <span>+</span> 20 finds</p>
+              <a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=24">Inspect the published evidence <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="method" id="method" aria-labelledby="method-title">
       <div class="shell section">
-        <p class="kicker micro">02 / Method</p>
-        <h2 id="method-title">Design the search <em>first.</em></h2>
-        <div class="method-grid split">
-          <div class="decisions">
-            <article>
-              <span class="micro">LHR</span>
-              <div><h3>Link facts to their sources</h3><p>Linked hypergraphs connect facts about entities to the queries and documents that revealed them.</p></div>
-            </article>
-            <article>
-              <span class="micro">MPF</span>
-              <div><h3>Select complementary evidence</h3><p>Three search policies explore the same state. Multi-policy fusion scores all seven nonempty subsets, balancing semantic coverage with evidence acquired.</p></div>
-            </article>
-            <article>
-              <span class="micro">RCD</span>
-              <div><h3>Choose where to go next</h3><p>The branch that supplies the best evidence for writing need not be the best place to keep searching. ACTS makes those decisions separately.</p></div>
-            </article>
-            <a class="text-link" href="assets/method-overview.png" data-figure="The ACTS construction and supervision pipeline">View the full method figure <svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-
-          <figure class="trace" id="trace">
-            <div class="trace-head"><figcaption class="micro">Recorded trace</figcaption><a class="micro" href="https://arxiv.org/pdf/2612.30580v1#page=20">Appendix D.2 <svg aria-hidden="true"><use href="#out"/></svg></a></div>
-            <div class="round-picker" role="group" aria-label="Construction round" hidden>
-              <button type="button" aria-pressed="false" aria-controls="round-1">Round 1</button>
-              <button type="button" aria-pressed="true" aria-controls="round-2">Round 2</button>
-              <button type="button" aria-pressed="false" aria-controls="round-3">Round 3</button>
-            </div>
-            <div class="rounds" aria-live="polite">
-              <section class="round" id="round-1">
-                <p class="micro">01 / Active entity</p><h3>Uprising of Ivaylo</h3>
-                <dl><div><dt>Keep</dt><dd>Breadth-first search</dd></div><div><dt>Continue</dt><dd>BFS → Romanians</dd></div></dl>
-                <p>Breadth-first search supplies the retained evidence and also leads to the next entity.</p>
-              </section>
-              <section class="round" id="round-2">
-                <p class="micro">02 / Active entity</p><h3>Romanians</h3>
-                <dl><div><dt>Keep</dt><dd>Self-avoiding random walk</dd></div><div><dt>Continue</dt><dd>BFS → Romanian Revolution</dd></div></dl>
-                <p>The random walk supplies the evidence. A different branch, breadth-first search, sets up the next round.</p>
-              </section>
-              <section class="round" id="round-3">
-                <p class="micro">03 / Active entity</p><h3>Romanian Revolution</h3>
-                <dl><div><dt>Keep</dt><dd>Depth-first search</dd></div><div><dt>Frontier</dt><dd>DFS → Juche</dd></div></dl>
-                <p>Depth-first search supplies both choices. The three-round limit stops acquisition before the next expansion.</p>
-              </section>
-            </div>
-          </figure>
+        <div class="section-head">
+          <h2 id="method-title">How ACTS builds a search task</h2>
+          <a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=4">Section 3 <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
+        <div id="abstract" class="abstract">
+          <p id="overview-title">A question with three clues may take only one search if all three appear on the same page. <strong>Acquisition-Controlled Task Synthesis (ACTS)</strong> starts with the search. It records how each fact was found, selects evidence for the writer and asks an independent teacher to solve the resulting question without seeing that evidence.</p>
+          <a class="text-link" href="assets/motivation.png" data-figure="Figure 1 · The search-demand gap">See why the same clues can require different searches <svg aria-hidden="true"><use href="#expand"/></svg></a>
+        </div>
+        <figure class="pipeline">
+          <a href="assets/method-overview.png" data-figure="Figure 2 · From evidence acquisition to supervision">
+            <img loading="lazy" src="assets/method-overview.png" width="2400" height="1158" alt="ACTS explores three search branches, links documents and facts, selects evidence and a next frontier separately, then writes and verifies a question for an independent teacher.">
+            <span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg> Enlarge</span>
+          </a>
+          <figcaption><strong>Figure 2.</strong> An independent teacher solves the screened question using tools. Correct trajectories that pass the quality filters become supervised fine-tuning examples.</figcaption>
+        </figure>
+        <ol class="modules">
+          <li><span><abbr title="Linked Hypergraph Representation">LHR</abbr></span><h3>Link facts to sources</h3><p>Two linked hypergraphs record what each fact says and which queries, pages and intermediate entities led to it.</p></li>
+          <li><span><abbr title="Multi-Policy Fusion">MPF</abbr></span><h3>Compare search paths</h3><p>Breadth-first, depth-first and self-avoiding random-walk searches start from the same state. ACTS scores all seven nonempty subsets.</p></li>
+          <li><span><abbr title="Retention-Continuation Decoupling">RCD</abbr></span><h3>Choose the next frontier</h3><p>The next search can start from a branch outside the retained subset. ACTS adds just the support needed to keep that path connected.</p></li>
+        </ol>
+        <div class="method-links"><a class="text-link" href="#selection">Walk through the scores <svg aria-hidden="true"><use href="#up"/></svg></a><a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=14">Algorithm and pseudocode <svg aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
     </section>
 
     <section class="shell results section" id="results" aria-labelledby="results-title">
-      <p class="kicker micro">03 / Results</p>
-      <div class="section-heading"><h2 id="results-title">What the agents <em>learn.</em></h2><a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=8">Table 1 · v1 <svg aria-hidden="true"><use href="#out"/></svg></a></div>
-      <p class="lede">Three backbones, each trained on the same 11,651 trajectories with supervised fine-tuning alone. Compare against ReAct on each full test set.</p>
+      <div class="section-head">
+        <h2 id="results-title">Benchmark results</h2>
+        <a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=8">Table 1 · v1 <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <p class="lede">Each backbone is fine-tuned on the same <strong>11,651 Kimi-K3 trajectories</strong>. Compare ACTS with the ReAct baseline under the same anti-contamination protocol on four full test sets.</p>
       <div class="explorer" hidden>
         <div class="chart-controls">
           <div class="model-picker" role="group" aria-label="Compare a backbone"></div>
-          <div class="legend"><span>ReAct</span><span>ACTS</span></div>
+          <div class="legend"><span>ReAct</span><span>ACTS · SFT only</span></div>
         </div>
         <div class="chart" aria-live="polite" aria-atomic="true"></div>
-        <p class="chart-note">Accuracy (%) on a 0–100 scale. Differences are in percentage points. Both methods use the paper’s anti-contamination protocol.</p>
+        <p class="chart-note">Accuracy on a 0–100% scale. Gains are in percentage points (pp) relative to ReAct.</p>
       </div>
 
       <div class="tables">
         <details id="panel-benchmarks" open>
-          <summary>Full results <span>Including the multi-teacher recipe</span></summary>
+          <summary>Benchmark table <span>ReAct, ACTS and the multi-teacher recipe</span></summary>
           <div class="scroll" tabindex="0" role="region" aria-label="Complete benchmark results">
             <table id="scores">
-              <caption>Table 1 · Full test accuracy (%)</caption>
+              <caption>Table 1 · Matched rows and the multi-teacher variant · Test accuracy (%)</caption>
               <thead><tr><th scope="col">Backbone</th><th scope="col">Method</th><th scope="col">SFT rows</th><th scope="col">BrowseComp</th><th scope="col">xBench-2510</th><th scope="col">SEAL-0</th><th scope="col">HLE-Text</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Qwen3.8-27B</th><td>ReAct</td><td>—</td><td>49.05</td><td>61.00</td><td>50.45</td><td>47.78</td></tr>
@@ -223,7 +362,7 @@
           <summary>Path alignment <span>Independent teacher search</span></summary>
           <div class="scroll" tabindex="0" role="region" aria-label="Construction path alignment">
             <table>
-              <caption>Appendix B · Construction paths and mismatched controls (%)</caption>
+              <caption>Table 10 · Construction paths and mismatched controls (%)</caption>
               <thead><tr><th scope="col">Signal</th><th scope="col">Aligned</th><th scope="col">Half-shift</th><th scope="col">Random</th><th scope="col">Eligible</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Question path-node coverage</th><td>62.78</td><td>0.76</td><td>0.83</td><td>11,651</td></tr>
@@ -242,15 +381,29 @@
 
     <section class="resources" id="resources" aria-labelledby="resources-title">
       <div class="shell section">
-        <p class="kicker micro">04 / Resources</p>
-        <h2 id="resources-title">Paper, code <em>&amp; data.</em></h2>
+        <h2 id="resources-title">Research materials</h2>
         <div class="resource-list">
-          <div><h3>Paper</h3><p>Accepted at ICLR 2027. First posted on arXiv on December 18, 2026.</p><div><a href="https://arxiv.org/abs/2612.30580">arXiv <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://openreview.net/forum?id=4tJjN1SYkM">OpenReview <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-          <div><h3>Reference code</h3><p>Replay construction decisions from recorded branches. The <a href="https://arxiv.org/pdf/2612.30580v1#page=14">algorithm</a> is available without repository access.</p><div><a href="https://github.com/YidanHAI/ACTs">GitHub · access required <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-          <div><h3>Training data</h3><p>11,651 Kimi-K3 trajectories with structured tool calls. The training split has not been published.</p><div><a href="https://arxiv.org/pdf/2612.30580v1#page=15">Training recipe <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+          <div>
+            <h3><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</h3>
+            <p>Accepted at ICLR 2027. The results on this page correspond to arXiv v1, December 18, 2026.</p>
+            <div><a class="text-link" href="https://arxiv.org/abs/2612.30580">arXiv:2612.30580 <svg aria-hidden="true"><use href="#out"/></svg></a><a class="text-link" href="https://arxiv.org/pdf/2612.30580v1">v1 PDF <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+          </div>
+          <div id="code">
+            <h3><svg aria-hidden="true"><use href="#code-icon"/></svg>Reference code</h3>
+            <p>Replay recorded construction decisions locally. Repository access is restricted. The algorithm is available in the paper.</p>
+            <div><a class="text-link" href="https://github.com/YidanHAI/ACTs">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a><a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=14">Algorithm <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+          </div>
+          <div>
+            <h3><svg aria-hidden="true"><use href="#tree"/></svg>Training data</h3>
+            <p>The 11,651 trajectories contain 564,364 structured tool calls. The training split has not been published.</p>
+            <div><a class="text-link" href="https://arxiv.org/pdf/2612.30580v1#page=15">Training recipe <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+          </div>
         </div>
-        <div class="citation" id="citation">
-          <div class="citation-title"><h3>Cite ACTS</h3><button type="button" class="copy" hidden><svg aria-hidden="true"><use href="#copy-icon"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+        <section class="citation" id="citation" aria-labelledby="citation-title">
+          <div class="citation-head">
+            <h2 id="citation-title">Citation</h2>
+            <button type="button" class="copy" hidden><svg aria-hidden="true"><use href="#copy-icon"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+          </div>
           <pre tabindex="0"><code id="bibtex">@misc{huang2026acts,
   title         = {{ACTS}: Controlling Evidence Acquisition Before Writing Questions for Search Agents},
   author        = {Huang, Yidan and Tan, Wentao and Wang, Yicheng and Liang, Zhixiang and Liu, Yifei and Cao, Qiong},
@@ -261,18 +414,23 @@
   note          = {Accepted at ICLR 2027},
   url           = {https://arxiv.org/abs/2612.30580}
 }</code></pre>
-        </div>
+        </section>
       </div>
     </section>
   </main>
   <footer class="shell footer">
-    <span><img src="assets/mark.svg" width="23" height="23" alt=""> Joy Future Academy</span>
+    <a class="brand" href="#top"><img src="assets/acts-logo.svg" width="86" height="22" alt="ACTS home"></a>
+    <span>Joy Future Academy</span>
     <a href="https://github.com/YidanHAI/ACTs-project-page">Website source <svg aria-hidden="true"><use href="#out"/></svg></a>
     <a href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a>
   </footer>
   <dialog aria-labelledby="figure-name">
-    <div class="dialog-bar"><h2 id="figure-name"></h2><a href="#" target="_blank" rel="noopener">Full size <svg aria-hidden="true"><use href="#out"/></svg></a><form method="dialog"><button autofocus>Close</button></form></div>
-    <img alt="">
+    <div class="dialog-bar">
+      <h2 id="figure-name"></h2>
+      <a href="#" target="_blank" rel="noopener">Full size <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <form method="dialog"><button type="submit" aria-label="Close figure" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+    </div>
+    <div class="figure-stage"><button type="button" aria-label="Zoom in" aria-pressed="false"><img alt=""></button></div>
   </dialog>
 </body>
 </html>

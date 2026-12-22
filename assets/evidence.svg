@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" fill="none">
+  <title>Selected evidence for the writer</title>
+  <defs>
+    <linearGradient id="paper" x1=".1" x2=".6" y2="1"><stop stop-color="#FFFFF5"/><stop offset="1" stop-color="#FFCE78"/></linearGradient>
+    <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#FFE393"/><stop offset="1" stop-color="#FF823F"/></linearGradient>
+  </defs>
+  <circle cx="56" cy="56" r="51" stroke="#FFC37A" stroke-width="1" stroke-dasharray="1.4 5" opacity=".52"/>
+  <path d="M16 63 52 43l45 16v10c0 3-1 5-4 7L61 94q-5 3-10 0L18 75q-3-2-2-5Z" fill="#C65D38" stroke="#FF9B6D" stroke-width="1.4"/>
+  <path d="m18 59 32-18q5-3 11 0l33 18q6 4 0 8L61 85q-5 3-10 0L18 67q-6-4 0-8Z" fill="url(#leaf)" stroke="#FFCB97" stroke-width="1.6"/>
+  <path d="M16 46 51 29l45 16v9q0 4-4 6L61 78q-5 3-10 0L18 60q-3-2-2-5Z" fill="#DE7844" stroke="#FFD7A5" stroke-width="1.5"/>
+  <path d="m18 43 32-18q5-3 11 0l33 18q6 4 0 8L61 69q-5 3-10 0L18 51q-6-4 0-8Z" fill="url(#leaf)" stroke="#FFE1AF" stroke-width="1.5"/>
+  <path d="M16 34 54 14l42 18v8q0 3-4 5L61 63q-5 3-10 0L18 45q-3-2-2-5Z" fill="#FAAC53"/>
+  <path d="m18 30 32-18q5-3 11 0l33 18q6 4 0 8L61 56q-5 3-10 0L18 38q-6-4 0-8Z" fill="url(#paper)" stroke="#FFF9D4" stroke-width="1.8"/>
+  <path d="m35 34 16 9m-8-14 23 13M51 24l23 13" stroke="#CE7942" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="m69 39 14 6v29l-6-2-8 10Z" fill="#AD4539"/>
+  <path d="m57 34 13-7 15 8q4 2 4 6v30l-7-2-8 10V47q0-4-4-6Z" fill="#FF6942"/>
+  <path d="m57 34 13-7 15 8q4 2 4 6l-15 8q0-6-4-8Z" fill="#FF9552"/>
+</svg>

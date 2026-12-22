@@ -1,16 +1,42 @@
-# ACTS · Project page
+<p align="center">
+  <a href="https://yidanhai.github.io/ACTs-project-page/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/acts-logo-dark.svg">
+      <img src="assets/acts-logo.svg" width="184" alt="ACTS">
+    </picture>
+  </a>
+</p>
 
-**ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents**
+<h1 align="center">ACTS project page</h1>
 
-**Accepted at ICLR 2027** · [Project page](https://yidanhai.github.io/ACTs-project-page/) · [arXiv:2612.30580](https://arxiv.org/abs/2612.30580) · [PDF](https://arxiv.org/pdf/2612.30580) · [OpenReview](https://openreview.net/forum?id=4tJjN1SYkM)
+<p align="center">
+  <strong>Controlling Evidence Acquisition Before Writing Questions for Search Agents</strong><br>
+  Yidan Huang · Wentao Tan · Yicheng Wang · Zhixiang Liang · Yifei Liu · Qiong Cao<br>
+  <strong>Joy Future Academy</strong> &nbsp; · &nbsp; <strong>Accepted at ICLR 2027</strong>
+</p>
 
-Yidan Huang · Wentao Tan · Yicheng Wang · Zhixiang Liang · Yifei Liu · Qiong Cao
+<p align="center">
+  <a href="https://yidanhai.github.io/ACTs-project-page/">Project page</a> &nbsp; · &nbsp;
+  <a href="https://arxiv.org/pdf/2612.30580v1">Paper (PDF)</a> &nbsp; · &nbsp;
+  <a href="https://arxiv.org/abs/2612.30580">arXiv:2612.30580</a> &nbsp; · &nbsp;
+  <a href="https://openreview.net/forum?id=4tJjN1SYkM">OpenReview</a>
+</p>
 
-**Joy Future Academy**
+<p align="center">
+  <strong><a href="https://yidanhai.github.io/ACTs-project-page/#trace">Example</a> &nbsp; / &nbsp;
+  <a href="https://yidanhai.github.io/ACTs-project-page/#method">Method</a> &nbsp; / &nbsp;
+  <a href="https://yidanhai.github.io/ACTs-project-page/#results">Results</a> &nbsp; / &nbsp;
+  <a href="https://yidanhai.github.io/ACTs-project-page/#resources">Resources</a> &nbsp; / &nbsp;
+  <a href="https://yidanhai.github.io/ACTs-project-page/#citation">Citation</a> &nbsp; / &nbsp;
+  <a href="#local-preview">Local preview</a></strong>
+</p>
 
-[![ACTS — an illustrated search landscape](assets/social.png)](https://yidanhai.github.io/ACTs-project-page/)
+[![ACTS — round two of the published search trace](assets/social.png)](https://yidanhai.github.io/ACTs-project-page/#trace)
 
-The [recorded trace](https://yidanhai.github.io/ACTs-project-page/#trace) follows the three rounds in Appendix D.2. The [benchmark explorer](https://yidanhai.github.io/ACTs-project-page/#results) compares the matched ReAct and ACTS rows in v1 Table 1. The training split is not distributed with this site.
+Replay the three rounds from [Appendix D.2](https://arxiv.org/pdf/2612.30580v1#page=21),
+inspect the [seven candidate subsets](https://yidanhai.github.io/ACTs-project-page/#selection)
+and compare the matched ReAct and ACTS results across three backbones.
+The site displays the published v1 example and results, not the training split.
 
 ## Local Preview
 

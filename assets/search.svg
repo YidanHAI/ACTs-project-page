@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 168" fill="none">
+  <title>Search a document for the starting entity</title>
+  <defs>
+    <linearGradient id="sheet" x2=".95" y2="1"><stop stop-color="#FFF"/><stop offset="1" stop-color="#ACCCFF"/></linearGradient>
+    <linearGradient id="depth" x2=".65" y2="1"><stop stop-color="#849EFF"/><stop offset="1" stop-color="#2946CE"/></linearGradient>
+    <linearGradient id="rim" x2=".9" y2="1"><stop stop-color="#E8FFFD"/><stop offset=".65" stop-color="#70D2FE"/><stop offset="1" stop-color="#4870ED"/></linearGradient>
+    <radialGradient id="lens" cx=".24" cy=".14" r=".95"><stop stop-color="#D6F4FF"/><stop offset=".54" stop-color="#73C4FF"/><stop offset="1" stop-color="#3265E8"/></radialGradient>
+  </defs>
+  <g stroke="#84A7F9" stroke-width=".8" opacity=".45">
+    <circle cx="93" cy="83" r="72" stroke-dasharray="1 6"/>
+    <circle cx="93" cy="83" r="64" opacity=".4"/>
+    <path d="M19 62h9m-4.5-4.5v9m113-44h8m-4-4v8m11 102h12m-6-6v12"/>
+  </g>
+  <path fill="#0D1A46" d="m31 50 61-23 40 103-63 22Z"/>
+  <g transform="rotate(-19 84 87)">
+    <rect x="41" y="31" width="79" height="108" rx="9" fill="url(#depth)" stroke="#88A7FF" stroke-width="1.5"/>
+    <rect x="48" y="39" width="55" height="4" rx="2" fill="#ADCFFF"/>
+  </g>
+  <g transform="rotate(-5 87 78)">
+    <rect x="48" y="23" width="84" height="115" rx="8" fill="#769AFF" stroke="#BFD6FF" stroke-width="1.5"/>
+    <rect x="52" y="28" width="76" height="104" rx="6" fill="#516CE2"/>
+  </g>
+  <g transform="rotate(8 102 80)">
+    <path d="M63 32a8 8 0 0 1 8-8h53l23 23v85a8 8 0 0 1-8 8H71a8 8 0 0 1-8-8Z" fill="#4561C9"/>
+    <path d="M63 28a8 8 0 0 1 8-8h53l23 23v85a8 8 0 0 1-8 8H71a8 8 0 0 1-8-8Z" fill="url(#sheet)" stroke="#FFF" stroke-width="1.4"/>
+    <path d="M124 20v16a7 7 0 0 0 7 7h16" fill="#86A9F8"/>
+    <path d="M77 43h31" stroke="#355FF0" stroke-linecap="round" stroke-width="7"/>
+    <path d="M77 61h53M77 72h44M77 83h53M77 94h33M77 115h20" stroke="#7A9DDE" stroke-linecap="round" stroke-width="4"/>
+    <rect x="74" y="79" width="42" height="8" rx="3" fill="#F4BB70"/>
+  </g>
+  <g transform="rotate(-7 123 97)">
+    <path d="m145 121 20 25" stroke="#10275E" stroke-linecap="round" stroke-width="16"/>
+    <path d="m144 117 21 26" stroke="url(#depth)" stroke-linecap="round" stroke-width="15"/>
+    <path d="m148 118 19 23" stroke="#98CFFF" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="125" cy="97" r="33" fill="#263C96"/>
+    <circle cx="125" cy="93" r="33" fill="url(#rim)" stroke="#EAFFFF" stroke-width="1.4"/>
+    <circle cx="125" cy="93" r="25.5" fill="url(#lens)" stroke="#3460CC" stroke-width="2"/>
+    <path d="M106 91a19 19 0 0 1 16-17" stroke="white" stroke-linecap="round" stroke-width="3.5" opacity=".8"/>
+    <path d="m112 99 13-10 12 11" stroke="#153B98" stroke-width="2.6"/>
+    <circle cx="125" cy="89" r="5" fill="#FFF"/><circle cx="112" cy="99" r="4.5" fill="#233F9D"/><circle cx="137" cy="100" r="4.5" fill="#FFE0A2"/>
+  </g>
+</svg>

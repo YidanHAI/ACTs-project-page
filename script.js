@@ -1,69 +1,104 @@
 (() => {
   'use strict';
 
-  const menu = document.querySelector('.menu');
-  const nav = document.querySelector('.nav');
-  const links = document.querySelectorAll('.nav-links a');
-  menu.hidden = false;
-  const menuOpen = () => menu.getAttribute('aria-expanded') === 'true';
-  const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
-  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(!menuOpen())));
-  document.addEventListener('click', (event) => {
-    if (!nav.contains(event.target) || event.target.closest('a')) closeMenu();
-  });
-  nav.addEventListener('focusout', (event) => {
-    if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeMenu();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menuOpen()) {
-      closeMenu();
-      menu.focus();
+  const header = document.querySelector('.masthead');
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let currentSection = 0;
+
+  function updateNavigation() {
+    const threshold = header.offsetHeight + 32;
+    let selected = 0;
+    sections.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= threshold) selected = index;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      selected = links.length - 1;
     }
-  });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-        if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    }, { rootMargin: '-23% 0px -76% 0px' });
-    links.forEach((link) => observer.observe(document.querySelector(link.hash)));
+    if (selected === currentSection) return;
+    links[currentSection].removeAttribute('aria-current');
+    links[selected].setAttribute('aria-current', 'location');
+    currentSection = selected;
   }
 
-  const roundPicker = document.querySelector('.round-picker');
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  window.addEventListener('resize', updateNavigation);
+
+  const playback = document.querySelector('.playback');
+  const play = playback.querySelector('.play');
+  const buttons = [...playback.querySelectorAll('.round-picker button')];
+  const rounds = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  let currentRound = 0;
+  let player = null;
+
   function showRound(selected) {
-    for (const button of roundPicker.children) {
-      const active = button === selected;
-      button.setAttribute('aria-pressed', String(active));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    currentRound = selected;
+    rounds.forEach((round, index) => {
+      const active = selected === index;
+      buttons[index].setAttribute('aria-pressed', String(active));
+      round.hidden = !active;
+      round.classList.toggle('active', active);
+    });
+  }
+
+  function setPlayback(playing) {
+    clearInterval(player);
+    player = null;
+    if (playing) {
+      showRound(0);
+      player = setInterval(() => {
+        showRound(currentRound + 1);
+        if (currentRound === rounds.length - 1) setPlayback(false);
+      }, 4800);
     }
+    play.title = playing ? 'Stop playback' : 'Play all three rounds';
+    play.setAttribute('aria-label', play.title);
+    play.querySelector('use').setAttribute('href', playing ? '#stop' : '#play');
   }
-  for (const button of roundPicker.children) {
-    button.addEventListener('click', () => showRound(button));
-  }
-  showRound(roundPicker.querySelector('[aria-pressed="true"]'));
-  roundPicker.hidden = false;
+
+  play.addEventListener('click', () => setPlayback(!player));
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      setPlayback(false);
+      showRound(index);
+    });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) setPlayback(false);
+  });
+  showRound(buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true'));
+  playback.hidden = false;
 
   const scores = document.getElementById('scores');
   const chart = document.querySelector('.chart');
   const modelPicker = document.querySelector('.model-picker');
   const models = new Map();
   for (const row of scores.tBodies[0].rows) {
-    const [model, method, , ...values] = Array.from(row.cells, (cell) => cell.textContent);
+    const [model, method, , ...values] = Array.from(row.cells, cell => cell.textContent);
     if (method !== 'ReAct' && method !== 'ACTS') continue;
     if (!models.has(model)) models.set(model, {});
     models.get(model)[method] = values;
   }
 
+  const ticks = document.createElement('div');
+  ticks.className = 'ticks';
+  ticks.setAttribute('aria-hidden', 'true');
+  for (const value of [100, 75, 50, 25, 0]) {
+    const tick = document.createElement('span');
+    tick.textContent = value;
+    tick.style.top = `${100 - value}%`;
+    ticks.append(tick);
+  }
+  chart.append(ticks);
+
   const benchmarks = Array.from(scores.tHead.rows[0].cells).slice(3);
-  const charts = benchmarks.map((heading) => {
+  const charts = benchmarks.map(heading => {
     const group = document.createElement('div');
     group.className = 'benchmark';
     group.innerHTML = `<h3></h3><div class="bar-group">
       <div class="bar"><span class="sr-only">ReAct: </span><span class="value"></span></div>
       <div class="bar"><span class="sr-only">ACTS: </span><span class="value"></span></div>
-      </div><div class="gain"><strong></strong> <span>pp</span></div>`;
+      </div><div class="gain"><strong></strong> pp</div>`;
     group.querySelector('h3').textContent = heading.textContent;
     chart.append(group);
     return group;
@@ -99,34 +134,52 @@
 
   function openLinkedSection() {
     const target = document.getElementById(location.hash.slice(1));
-    if (target?.matches('details')) target.open = true;
-    if (target?.matches('.round')) showRound(roundPicker.querySelector(`[aria-controls="${target.id}"]`));
+    const panel = target?.closest('details');
+    if (panel) panel.open = true;
+    if (target?.matches('.round')) {
+      setPlayback(false);
+      showRound(rounds.indexOf(target));
+      document.getElementById('trace').scrollIntoView();
+    }
+    updateNavigation();
   }
   openLinkedSection();
   window.addEventListener('hashchange', openLinkedSection);
+  document.querySelector('a[href="#selection"]').addEventListener('click', () => {
+    document.getElementById('selection').open = true;
+  });
 
   const dialog = document.querySelector('dialog');
+  const stage = dialog.querySelector('.figure-stage');
+  const zoom = stage.querySelector('button');
+  function setZoom(zoomed) {
+    stage.classList.toggle('zoomed', zoomed);
+    zoom.setAttribute('aria-pressed', String(zoomed));
+    zoom.setAttribute('aria-label', zoomed ? 'Zoom out' : 'Zoom in');
+  }
   if (typeof dialog.showModal === 'function') {
-    document.querySelectorAll('[data-figure]').forEach((link) => {
-      link.addEventListener('click', (event) => {
+    document.querySelectorAll('[data-figure]').forEach(link => {
+      link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        const image = dialog.querySelector('img');
+        const image = stage.querySelector('img');
         image.src = link.href;
         image.alt = link.dataset.figure;
-        dialog.querySelector('h2').textContent = link.dataset.figure;
         dialog.querySelector('a').href = link.href;
+        dialog.querySelector('h2').textContent = link.dataset.figure;
+        setZoom(false);
         dialog.showModal();
       });
     });
-    dialog.addEventListener('click', (event) => {
+    zoom.addEventListener('click', () => setZoom(!stage.classList.contains('zoomed')));
+    dialog.addEventListener('click', event => {
       if (event.target === dialog) dialog.close();
     });
   }
 
   const copy = document.querySelector('.copy');
-  const label = copy.querySelector('span');
   const citation = document.getElementById('bibtex');
+  const label = copy.querySelector('span');
   let resetLabel;
   copy.hidden = false;
   copy.addEventListener('click', async () => {
